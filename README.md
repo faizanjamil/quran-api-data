@@ -1,85 +1,63 @@
-# 📖 Quran API Data (`quran-api-data`)
-
-A comprehensive, lightweight, and structured JSON dataset of the Holy Quran designed for modern web and mobile applications. This repository serves as a static REST-like API via **jsDelivr CDN** or **GitHub Raw**, providing instant access to Arabic scripts, Urdu/English translations, Tafsir Ibn Kathir, audio recitations, Nastaleeq web fonts, and Qurani Qaida without needing a backend server.
-
+📖 Quran API Data (`quran-api-data`)
+A comprehensive, lightweight, and structured JSON dataset of the Holy Quran designed for modern web and mobile applications. This repository serves as a static REST-like API via jsDelivr CDN or GitHub Raw, providing instant access to Arabic scripts, Urdu/English translations, Tafsir Ibn Kathir, audio recitations, and Nastaleeq web fonts without needing a backend server.
 ---
-
-## ✨ Key Features
-
-* **Multiple Arabic Scripts:** Indopak Nastaleeq, Uthmani, and Simple Arabic text.
-* **Authentic Translations:** Urdu (*Kanzul Iman*, *Irfan-ul-Quran*) and English (*Kanzul Iman - Shah Faridul Haque*).
-* **Tafsir Included:** Complete Urdu *Tafsir Ibn Kathir* structured by Surahs.
-* **Audio Recitation:** Verse-by-verse audio mapping for *Mishary Rashid Alafasy*.
-* **Bundled Web Fonts:** Ready-to-use `.ttf`, `.woff`, and `.woff2` files for *Indopak Nastaleeq* and *Jameel Noori Nastaleeq*.
-* **Qurani Qaida:** Structured beginner lessons (`qaida.json`).
-* **Zero Backend Required:** Fast, reliable delivery via jsDelivr CDN.
-
+✨ Key Features
+Multiple Arabic Scripts: Indopak Nastaleeq, Uthmani, and Simple Arabic text.
+Authentic Translations: Urdu (Kanzul Iman, Irfan-ul-Quran) and English (Kanzul Iman - Shah Faridul Haque).
+Tafsir Included: Complete Urdu Tafsir Ibn Kathir structured by Surahs.
+Audio Recitation: Verse-by-verse audio mapping for Mishary Rashid Alafasy.
+Bundled Web Fonts: Ready-to-use `.ttf`, `.woff`, and `.woff2` files for Indopak Nastaleeq and Jameel Noori Nastaleeq.
+Zero Backend Required: Fast, reliable delivery via jsDelivr CDN.
 ---
-
-## 📂 Directory Structure
-
+📂 Directory Structure
 ```text
 quran-api-data/
-├── Arabic/                  # Quranic text (Indopak Nastaleeq, Uthmani, Simple)
-├── Audio/                   # Audio recitation JSON mappings (e.g., ar-alafasy.json)
-├── Tafsirs/
-│   └── ibn-kathir/          # Urdu Tafsir Ibn Kathir JSON files
-├── Translations/            # Urdu & English translations (Kanzul Iman, Irfan-ul-Quran, etc.)
+├── arabic/                  # Quranic text (Indopak Nastaleeq, Uthmani, Simple)
+├── audio/                   # Audio recitation JSON mappings (e.g., ar-alafasy.json)
 ├── fonts/                   # Nastaleeq web fonts (.ttf, .woff, .woff2)
 ├── meta/                    # Quran metadata & Juz index (quran-meta.json, juz-index.json)
-├── quraniqaida/             # Qurani Qaida data (qaida.json)
+├── tafsirs/
+│   └── ibn-kathir/          # Urdu Tafsir Ibn Kathir JSON files
+├── translations/            # Urdu & English translations (Kanzul Iman, Irfan-ul-Quran, etc.)
 ├── Index.json               # Master manifest file (v1.3) indexing all resources
 └── index.html               # Web preview / explorer
 ```
-
 ---
-
-## 🚀 API Endpoints (jsDelivr CDN)
-
+🚀 API Endpoints (jsDelivr CDN)
 Use the base CDN URL below to fetch any resource directly in your frontend or mobile app:
-
-**Base URL:**
+Base URL:
 ```text
-https://jsdelivr.net
+https://cdn.jsdelivr.net/gh/faizanjamil/quran-api-data@main/
 ```
-
-### 1. Master Index (Manifest)
+1. Master Index (Manifest)
 Fetch the entry point containing paths to all available scripts, translations, audio, and fonts:
 ```http
-GET https://jsdelivr.net
+GET https://cdn.jsdelivr.net/gh/faizanjamil/quran-api-data@main/Index.json
 ```
-
-### 2. Metadata & Juz Index
+2. Metadata & Juz Index
 ```http
-GET https://jsdelivr.net
-GET https://jsdelivr.net
+GET https://cdn.jsdelivr.net/gh/faizanjamil/quran-api-data@main/meta/quran-meta.json
+GET https://cdn.jsdelivr.net/gh/faizanjamil/quran-api-data@main/meta/juz-index.json
 ```
-
-### 3. Arabic Quran Text
-* **Indopak Nastaleeq:** `GET .../Arabic/quran-indopak-nastaleeq.json`
-* **Uthmani Script:** `GET .../Arabic/quran-uthmani.json`
-* **Simple Arabic:** `GET .../Arabic/quran-simple.json`
-
-### 4. Translations
-* **Kanzul Iman (Urdu):** `GET .../Translations/ur-kanzuliman.json`
-* **Irfan-ul-Quran (Urdu):** `GET .../Translations/ur-qadri.json`
-* **Kanzul Iman (English):** `GET .../Translations/en-ahmedraza.json`
-
-### 5. Audio & Tafsir
-* **Mishary Alafasy Audio:** `GET .../Audio/ar-alafasy.json`
-* **Tafsir Ibn Kathir (Urdu):** `GET .../Tafsirs/ibn-kathir/{surah_number}.json`
-
+3. Arabic Quran Text
+Indopak Nastaleeq: `GET .../arabic/quran-indopak-nastaleeq.json`
+Uthmani Script: `GET .../arabic/quran-uthmani.json`
+Simple Arabic: `GET .../arabic/quran-simple.json`
+4. Translations
+Kanzul Iman (Urdu): `GET .../translations/ur-kanzuliman.json`
+Irfan-ul-Quran (Urdu): `GET .../translations/ur-qadri.json`
+Kanzul Iman (English): `GET .../translations/en-ahmedraza.json`
+5. Audio & Tafsir
+Mishary Alafasy Audio: `GET .../audio/ar-alafasy.json`
+Tafsir Ibn Kathir (Urdu): `GET .../tafsirs/ibn-kathir/{surah_number}.json`
 ---
-
-## 🔤 Using Bundled Nastaleeq Fonts (CSS)
-
-You can directly load the **Indopak Nastaleeq** font in your web project using `@font-face`:
-
+🔤 Using Bundled Nastaleeq Fonts (CSS)
+You can directly load the Indopak Nastaleeq font in your web project using `@font-face`:
 ```css
 @font-face {
   font-family: 'IndopakNastaleeq';
-  src: url('https://jsdelivr.net') format('woff2'),
-       url('https://jsdelivr.net') format('truetype');
+  src: url('https://cdn.jsdelivr.net/gh/faizanjamil/quran-api-data@main/fonts/indopak-nastaleeq.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/faizanjamil/quran-api-data@main/fonts/indopak-nastaleeq.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -92,13 +70,10 @@ You can directly load the **Indopak Nastaleeq** font in your web project using `
   line-height: 2.2;
 }
 ```
-
 ---
-
-## 💻 Quick Start (JavaScript Example)
-
+💻 Quick Start (JavaScript Example)
 ```javascript
-const BASE_URL = "https://jsdelivr.net";
+const BASE_URL = "https://cdn.jsdelivr.net/gh/faizanjamil/quran-api-data@main";
 
 async function loadQuranManifest() {
   try {
@@ -113,19 +88,8 @@ async function loadQuranManifest() {
 
 loadQuranManifest();
 ```
-
 ---
-
-## ⚠️ Important Note on Case Sensitivity
-
-GitHub and jsDelivr URLs are **case-sensitive**. Always match exact folder casing (e.g., `Translations/`, `Arabic/`, `Audio/`, `Index.json`) when making HTTP requests.
-
----
-
-## 🤝 Contributing
-
-Contributions, typo corrections, and additional translations or reciters are welcome! Feel free to open an **Issue** or submit a **Pull Request**.
-
-## 📄 License
-
+🤝 Contributing
+Contributions, typo corrections, and additional translations or reciters are welcome! Feel free to open an Issue or submit a Pull Request.
+📄 License
 This project is open-source and available for Islamic educational and non-commercial/commercial app development.
