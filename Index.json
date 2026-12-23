@@ -43,7 +43,7 @@
       "id": "en-ahmedraza",
       "name": "Kanzul Iman (English - Shah Faridul Haque)",
       "lang": "en",
-      "file": "Translations/en-ahmedraza.json"
+      "file": "translations/en-ahmedraza.json"
     }
   ],
   "audio": [
@@ -59,12 +59,7 @@
       "id": "ur-tafsir-ibn-kathir",
       "name": "تفسیر ابن کثیر (اردو)",
       "lang": "ur",
-      "folder": "Tafsirs/ibn-kathir"
+      "folder": "tafsirs/ibn-kathir"
     }
-  ],
-  "quraniqaida": {
-    "id": "quraniqaida",
-    "name": "قرآنی قاعدہ",
-    "file": "quraniqaida/qaida.json"
-  }
+  ]
 }
